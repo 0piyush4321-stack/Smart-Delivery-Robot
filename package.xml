@@ -4,7 +4,7 @@
   <name>delivery_bot_description</name>
   <version>0.1.0</version>
   <description>Smart delivery robot simulation with autonomous navigation</description>
-  <maintainer email="piyush_23@todo.todo">piyush_23</maintainer>
+  <maintainer email="0piyush4321@gmail.com">Piyush Kumar</maintainer>
   <license>Apache-2.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
