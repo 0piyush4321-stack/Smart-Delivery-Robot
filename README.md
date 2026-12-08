@@ -195,8 +195,8 @@ The project uses the following workflow:
 ![Rviz](images/rviz.png)
 
 [Project demonstration](images/robot_simulation.mp4)
-```
 
+---
 ## 🔮 Future Improvements
 
 - Dynamic obstacle avoidance improvements.
@@ -207,11 +207,11 @@ The project uses the following workflow:
 
 ---
 
-## 👨‍💻 Author
+## 🧑‍💻 Author
 
 **Piyush Kumar**
 
-Computer Science and Engineering
+Computer Science and Engineering  
 Indian Institute of Information Technology Dharwad (IIIT Dharwad)
 
 ---
