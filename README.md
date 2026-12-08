@@ -194,7 +194,7 @@ The project uses the following workflow:
 
 ![Rviz](images/rviz.png)
 
-[Project demonstration](images/simulation demo.mp4)
+[Project demonstration](images/simulation%20demo.mp4)
 
 ---
 ## 🔮 Future Improvements
