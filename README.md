@@ -186,15 +186,15 @@ The project uses the following workflow:
 
 ---
 
-## 📸 Project Demonstration
+## 📷 Project Demonstration
 
-![Gazebo Simulation](/home/piyush_23/smart_delivery_ws/src/delivery_bot_description/images/gazebo.png)
+![Gazebo Simulation](images/gazebo.png)
 
-![Autonomous Navigation](/home/piyush_23/smart_delivery_ws/src/delivery_bot_description/images/simulation.png)
+![Autonomous Navigation](images/simulation.png)
 
-![Rviz](/home/piyush_23/smart_delivery_ws/src/delivery_bot_description/images/rviz.png)
+![Rviz](images/rviz.png)
 
-![Project demonstration](/home/piyush_23/smart_delivery_ws/src/delivery_bot_description/images/robot_simulation.mp4)
+[Project demonstration](images/robot_simulation.mp4)
 ```
 
 ## 🔮 Future Improvements
