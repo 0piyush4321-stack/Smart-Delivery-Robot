@@ -1,0 +1,20 @@
+
+# ROS 2 build files
+build/
+install/
+log/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# VS Code
+.vscode/
+
+# Temporary files
+*.swp
+*.tmp
+
+# OS files
+.DS_Store
+Thumbs.db
