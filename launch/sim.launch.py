@@ -33,7 +33,8 @@ def generate_launch_description():
 
     spawn = Node(
         package='ros_gz_sim', executable='create',
-        arguments=['-topic', 'robot_description', '-name', 'smart_delivery_bot',
+        arguments=['-world', 'delivery_world', '-topic', 'robot_description',
+                   '-name', 'smart_delivery_bot',
                    '-x', '-2.16', '-y', '-2.56', '-z', '0.02', '-Y', '0.0'],
         output='screen')
 
@@ -86,7 +87,7 @@ def generate_launch_description():
         gazebo,
         state_publisher,
         bridge,
-        spawn,
-        TimerAction(period=5.0, actions=nav_nodes + [rviz]),
-        TimerAction(period=10.0, actions=[mission]),
+        TimerAction(period=6.0, actions=[spawn]),
+        TimerAction(period=12.0, actions=nav_nodes + [rviz]),
+        TimerAction(period=20.0, actions=[mission]),
     ])
