@@ -1,0 +1,110 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+  <world name="delivery_world">
+    <physics name="1ms" type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <!-- Ground plane -->
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>20 20</size>
+            </plane>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>20 20</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.82 0.82 0.82 1</ambient>
+            <diffuse>0.82 0.82 0.82 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Outer boundary walls (6.4m x 6.4m) -->
+    <model name="walls">
+      <static>true</static>
+      <link name="wall_north">
+        <pose>0 3.2 0.25 0 0 0</pose>
+        <collision name="c"><geometry><box><size>6.5 0.1 0.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>6.5 0.1 0.5</size></box></geometry>
+          <material><ambient>0.25 0.25 0.25 1</ambient><diffuse>0.25 0.25 0.25 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="wall_south">
+        <pose>0 -3.2 0.25 0 0 0</pose>
+        <collision name="c"><geometry><box><size>6.5 0.1 0.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>6.5 0.1 0.5</size></box></geometry>
+          <material><ambient>0.25 0.25 0.25 1</ambient><diffuse>0.25 0.25 0.25 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="wall_east">
+        <pose>3.2 0 0.25 0 0 0</pose>
+        <collision name="c"><geometry><box><size>0.1 6.5 0.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.1 6.5 0.5</size></box></geometry>
+          <material><ambient>0.25 0.25 0.25 1</ambient><diffuse>0.25 0.25 0.25 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="wall_west">
+        <pose>-3.2 0 0.25 0 0 0</pose>
+        <collision name="c"><geometry><box><size>0.1 6.5 0.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.1 6.5 0.5</size></box></geometry>
+          <material><ambient>0.25 0.25 0.25 1</ambient><diffuse>0.25 0.25 0.25 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Visual goal marker at (2.21, 2.17) -->
+    <model name="goal_zone">
+      <static>true</static>
+      <link name="link">
+        <pose>2.21 2.17 0.005 0 0 0</pose>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.25</radius>
+              <length>0.01</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.9 0.15 0.15 0.8</ambient>
+            <diffuse>0.9 0.15 0.15 0.8</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>
