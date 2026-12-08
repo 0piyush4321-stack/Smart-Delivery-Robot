@@ -188,13 +188,13 @@ The project uses the following workflow:
 
 ## 📷 Project Demonstration
 
-![Gazebo Simulation](images/gazebo.png)
+![Gazebo Simulation](images/Gazebo.png)
 
 ![Autonomous Navigation](images/simulation.png)
 
 ![Rviz](images/rviz.png)
 
-[Project demonstration](images/robot_simulation.mp4)
+[Project demonstration](images/simulation demo.mp4)
 
 ---
 ## 🔮 Future Improvements
