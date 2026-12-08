@@ -15,26 +15,27 @@
 
     <light type="directional" name="sun">
       <cast_shadows>true</cast_shadows>
-      <pose>0 0 10 0 0 0</pose>
-      <diffuse>0.8 0.8 0.8 1</diffuse>
-      <specular>0.2 0.2 0.2 1</specular>
+      <pose>3 -3 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.25 0.25 0.25 1</specular>
       <attenuation>
         <range>1000</range>
         <constant>0.9</constant>
         <linear>0.01</linear>
         <quadratic>0.001</quadratic>
       </attenuation>
-      <direction>-0.5 0.1 -0.9</direction>
+      <direction>-0.45 0.35 -0.82</direction>
     </light>
 
-    <model name="ground_plane">
+    <!-- Tiled floor -->
+    <model name="floor">
       <static>true</static>
       <link name="link">
         <collision name="collision">
           <geometry>
             <plane>
               <normal>0 0 1</normal>
-              <size>20 20</size>
+              <size>24 24</size>
             </plane>
           </geometry>
         </collision>
@@ -42,125 +43,183 @@
           <geometry>
             <plane>
               <normal>0 0 1</normal>
-              <size>20 20</size>
+              <size>24 24</size>
             </plane>
           </geometry>
           <material>
-            <ambient>0.82 0.82 0.82 1</ambient>
-            <diffuse>0.82 0.82 0.82 1</diffuse>
+            <ambient>0.68 0.70 0.73 1</ambient>
+            <diffuse>0.72 0.74 0.77 1</diffuse>
           </material>
         </visual>
       </link>
     </model>
 
-    <!-- Outer boundary walls (6.4m x 6.4m) -->
-    <model name="walls">
+    <!-- Outer arena walls (-3.2m to +3.2m) -->
+    <model name="arena_walls">
       <static>true</static>
       <link name="wall_north">
-        <pose>0 3.2 0.25 0 0 0</pose>
-        <collision name="c"><geometry><box><size>6.5 0.1 0.5</size></box></geometry></collision>
-        <visual name="v"><geometry><box><size>6.5 0.1 0.5</size></box></geometry>
-          <material><ambient>0.25 0.25 0.25 1</ambient><diffuse>0.25 0.25 0.25 1</diffuse></material>
+        <pose>0 3.2 0.45 0 0 0</pose>
+        <collision name="c"><geometry><box><size>6.52 0.12 0.9</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>6.52 0.12 0.9</size></box></geometry>
+          <material><ambient>0.76 0.78 0.82 1</ambient><diffuse>0.80 0.82 0.86 1</diffuse></material>
         </visual>
       </link>
       <link name="wall_south">
         <pose>0 -3.2 0.25 0 0 0</pose>
-        <collision name="c"><geometry><box><size>6.5 0.1 0.5</size></box></geometry></collision>
-        <visual name="v"><geometry><box><size>6.5 0.1 0.5</size></box></geometry>
-          <material><ambient>0.25 0.25 0.25 1</ambient><diffuse>0.25 0.25 0.25 1</diffuse></material>
+        <collision name="c"><geometry><box><size>6.52 0.12 0.5</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>6.52 0.12 0.5</size></box></geometry>
+          <material><ambient>0.52 0.55 0.60 1</ambient><diffuse>0.56 0.59 0.64 1</diffuse></material>
         </visual>
       </link>
       <link name="wall_east">
-        <pose>3.2 0 0.25 0 0 0</pose>
-        <collision name="c"><geometry><box><size>0.1 6.5 0.5</size></box></geometry></collision>
-        <visual name="v"><geometry><box><size>0.1 6.5 0.5</size></box></geometry>
-          <material><ambient>0.25 0.25 0.25 1</ambient><diffuse>0.25 0.25 0.25 1</diffuse></material>
+        <pose>3.2 0 0.35 0 0 0</pose>
+        <collision name="c"><geometry><box><size>0.12 6.52 0.7</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.12 6.52 0.7</size></box></geometry>
+          <material><ambient>0.64 0.67 0.72 1</ambient><diffuse>0.68 0.71 0.76 1</diffuse></material>
         </visual>
       </link>
       <link name="wall_west">
-        <pose>-3.2 0 0.25 0 0 0</pose>
-        <collision name="c"><geometry><box><size>0.1 6.5 0.5</size></box></geometry></collision>
-        <visual name="v"><geometry><box><size>0.1 6.5 0.5</size></box></geometry>
-          <material><ambient>0.25 0.25 0.25 1</ambient><diffuse>0.25 0.25 0.25 1</diffuse></material>
+        <pose>-3.2 0 0.35 0 0 0</pose>
+        <collision name="c"><geometry><box><size>0.12 6.52 0.7</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.12 6.52 0.7</size></box></geometry>
+          <material><ambient>0.64 0.67 0.72 1</ambient><diffuse>0.68 0.71 0.76 1</diffuse></material>
         </visual>
       </link>
     </model>
 
-    <!-- Obstacles for navigation and avoidance testing -->
-    <model name="obstacles">
+    <!-- Start zone (-2.16, -2.56) and Delivery Goal zone (2.21, 2.17) -->
+    <model name="zones">
       <static>true</static>
-
-      <!-- Lower-left crate near start path -->
-      <link name="obs_box_1">
-        <pose>-1.1 -1.7 0.2 0 0 0</pose>
-        <collision name="c"><geometry><box><size>0.7 0.5 0.4</size></box></geometry></collision>
-        <visual name="v"><geometry><box><size>0.7 0.5 0.4</size></box></geometry>
-          <material><ambient>0.65 0.35 0.15 1</ambient><diffuse>0.65 0.35 0.15 1</diffuse></material>
-        </visual>
-      </link>
-
-      <!-- Center-left wall block -->
-      <link name="obs_box_2">
-        <pose>-1.4 0.3 0.2 0 0 0</pose>
-        <collision name="c"><geometry><box><size>0.5 1.1 0.4</size></box></geometry></collision>
-        <visual name="v"><geometry><box><size>0.5 1.1 0.4</size></box></geometry>
-          <material><ambient>0.2 0.55 0.75 1</ambient><diffuse>0.2 0.55 0.75 1</diffuse></material>
-        </visual>
-      </link>
-
-      <!-- Center obstacle -->
-      <link name="obs_box_3">
-        <pose>0.2 0.6 0.2 0 0 0.2</pose>
-        <collision name="c"><geometry><box><size>1.0 0.5 0.4</size></box></geometry></collision>
-        <visual name="v"><geometry><box><size>1.0 0.5 0.4</size></box></geometry>
-          <material><ambient>0.75 0.55 0.15 1</ambient><diffuse>0.75 0.55 0.15 1</diffuse></material>
-        </visual>
-      </link>
-
-      <!-- Lower-right block -->
-      <link name="obs_box_4">
-        <pose>1.1 -1.2 0.2 0 0 0</pose>
-        <collision name="c"><geometry><box><size>1.1 0.5 0.4</size></box></geometry></collision>
-        <visual name="v"><geometry><box><size>1.1 0.5 0.4</size></box></geometry>
-          <material><ambient>0.35 0.65 0.35 1</ambient><diffuse>0.35 0.65 0.35 1</diffuse></material>
-        </visual>
-      </link>
-
-      <!-- Pillar 1 -->
-      <link name="obs_pillar_1">
-        <pose>-0.4 -0.8 0.22 0 0 0</pose>
-        <collision name="c"><geometry><cylinder><radius>0.25</radius><length>0.44</length></cylinder></geometry></collision>
-        <visual name="v"><geometry><cylinder><radius>0.25</radius><length>0.44</length></cylinder></geometry>
-          <material><ambient>0.45 0.45 0.55 1</ambient><diffuse>0.45 0.45 0.55 1</diffuse></material>
-        </visual>
-      </link>
-
-      <!-- Pillar 2 -->
-      <link name="obs_pillar_2">
-        <pose>1.3 0.5 0.22 0 0 0</pose>
-        <collision name="c"><geometry><cylinder><radius>0.28</radius><length>0.44</length></cylinder></geometry></collision>
-        <visual name="v"><geometry><cylinder><radius>0.28</radius><length>0.44</length></cylinder></geometry>
-          <material><ambient>0.55 0.35 0.55 1</ambient><diffuse>0.55 0.35 0.55 1</diffuse></material>
-        </visual>
-      </link>
-    </model>
-
-    <!-- Visual goal marker at (2.21, 2.17) -->
-    <model name="goal_zone">
-      <static>true</static>
-      <link name="link">
-        <pose>2.21 2.17 0.005 0 0 0</pose>
-        <visual name="visual">
-          <geometry>
-            <cylinder>
-              <radius>0.25</radius>
-              <length>0.01</length>
-            </cylinder>
-          </geometry>
+      <link name="start_zone">
+        <pose>-2.16 -2.56 0.004 0 0 0</pose>
+        <visual name="v">
+          <geometry><box><size>0.85 0.85 0.004</size></box></geometry>
           <material>
-            <ambient>0.9 0.15 0.15 0.8</ambient>
-            <diffuse>0.9 0.15 0.15 0.8</diffuse>
+            <ambient>0.15 0.85 0.35 0.85</ambient>
+            <diffuse>0.15 0.85 0.35 0.85</diffuse>
           </material>
+        </visual>
+      </link>
+      <link name="goal_zone">
+        <pose>2.21 2.17 0.004 0 0 0</pose>
+        <visual name="v">
+          <geometry><box><size>0.92 0.92 0.004</size></box></geometry>
+          <material>
+            <ambient>0.95 0.20 0.20 0.85</ambient>
+            <diffuse>0.95 0.20 0.20 0.85</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="goal_parcel">
+        <pose>2.21 2.17 0.16 0 0 0</pose>
+        <collision name="c"><geometry><box><size>0.32 0.32 0.32</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.32 0.32 0.32</size></box></geometry>
+          <material><ambient>0.72 0.45 0.18 1</ambient><diffuse>0.78 0.50 0.22 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Shelving racks, dispatch desk, planter box, safety pillars, and wooden crates -->
+    <model name="delivery_environment">
+      <static>true</static>
+
+      <!-- Left storage rack -->
+      <link name="rack_left">
+        <pose>-2.15 1.15 0.35 0 0 0</pose>
+        <collision name="c"><geometry><box><size>0.50 1.35 0.7</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.50 1.35 0.7</size></box></geometry>
+          <material><ambient>0.26 0.28 0.32 1</ambient><diffuse>0.30 0.32 0.36 1</diffuse></material>
+        </visual>
+      </link>
+
+      <!-- Right storage rack -->
+      <link name="rack_right">
+        <pose>1.65 -0.85 0.35 0 0 0</pose>
+        <collision name="c"><geometry><box><size>0.50 1.25 0.7</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.50 1.25 0.7</size></box></geometry>
+          <material><ambient>0.26 0.28 0.32 1</ambient><diffuse>0.30 0.32 0.36 1</diffuse></material>
+        </visual>
+      </link>
+
+      <!-- Back dispatch desk -->
+      <link name="dispatch_desk">
+        <pose>0.15 2.55 0.22 0 0 0</pose>
+        <collision name="c"><geometry><box><size>1.35 0.46 0.44</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>1.35 0.46 0.44</size></box></geometry>
+          <material><ambient>0.58 0.39 0.21 1</ambient><diffuse>0.64 0.44 0.24 1</diffuse></material>
+        </visual>
+      </link>
+
+      <!-- Central planter box -->
+      <link name="center_planter">
+        <pose>-0.25 0.15 0.18 0 0 0</pose>
+        <collision name="c"><geometry><box><size>1.15 0.42 0.36</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>1.15 0.42 0.36</size></box></geometry>
+          <material><ambient>0.22 0.50 0.26 1</ambient><diffuse>0.26 0.58 0.30 1</diffuse></material>
+        </visual>
+      </link>
+
+      <!-- Safety Pillar 1 (lower-center) -->
+      <link name="pillar_lower">
+        <pose>-0.55 -1.55 0.35 0 0 0</pose>
+        <collision name="c"><geometry><box><size>0.42 0.42 0.7</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.42 0.42 0.7</size></box></geometry>
+          <material><ambient>0.56 0.59 0.65 1</ambient><diffuse>0.62 0.65 0.71 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="pillar_lower_base">
+        <pose>-0.55 -1.55 0.04 0 0 0</pose>
+        <visual name="v"><geometry><box><size>0.45 0.45 0.08</size></box></geometry>
+          <material><ambient>0.92 0.72 0.10 1</ambient><diffuse>0.96 0.76 0.12 1</diffuse></material>
+        </visual>
+      </link>
+
+      <!-- Safety Pillar 2 (upper-right) -->
+      <link name="pillar_upper_right">
+        <pose>0.95 0.90 0.40 0 0 0</pose>
+        <collision name="c"><geometry><box><size>0.44 0.44 0.8</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.44 0.44 0.8</size></box></geometry>
+          <material><ambient>0.56 0.59 0.65 1</ambient><diffuse>0.62 0.65 0.71 1</diffuse></material>
+        </visual>
+      </link>
+      <link name="pillar_upper_right_base">
+        <pose>0.95 0.90 0.04 0 0 0</pose>
+        <visual name="v"><geometry><box><size>0.47 0.47 0.08</size></box></geometry>
+          <material><ambient>0.92 0.72 0.10 1</ambient><diffuse>0.96 0.76 0.12 1</diffuse></material>
+        </visual>
+      </link>
+
+      <!-- Safety Pillar 3 (back-left) -->
+      <link name="pillar_back_left">
+        <pose>-1.20 2.45 0.40 0 0 0</pose>
+        <collision name="c"><geometry><box><size>0.44 0.44 0.8</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.44 0.44 0.8</size></box></geometry>
+          <material><ambient>0.56 0.59 0.65 1</ambient><diffuse>0.62 0.65 0.71 1</diffuse></material>
+        </visual>
+      </link>
+
+      <!-- Wooden crates -->
+      <link name="crate_1">
+        <pose>-1.15 0.15 0.20 0 0 0</pose>
+        <collision name="c"><geometry><box><size>0.44 0.44 0.4</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.44 0.44 0.4</size></box></geometry>
+          <material><ambient>0.68 0.42 0.18 1</ambient><diffuse>0.74 0.46 0.20 1</diffuse></material>
+        </visual>
+      </link>
+
+      <link name="crate_2">
+        <pose>0.65 -0.80 0.20 0 0 0</pose>
+        <collision name="c"><geometry><box><size>0.44 0.44 0.4</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.44 0.44 0.4</size></box></geometry>
+          <material><ambient>0.68 0.42 0.18 1</ambient><diffuse>0.74 0.46 0.20 1</diffuse></material>
+        </visual>
+      </link>
+
+      <link name="crate_3">
+        <pose>2.45 0.45 0.20 0 0 0</pose>
+        <collision name="c"><geometry><box><size>0.44 0.44 0.4</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.44 0.44 0.4</size></box></geometry>
+          <material><ambient>0.68 0.42 0.18 1</ambient><diffuse>0.74 0.46 0.20 1</diffuse></material>
         </visual>
       </link>
     </model>
